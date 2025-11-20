@@ -1,0 +1,12 @@
+services:
+  mcp:
+    build: .
+    container_name: elastic_mcp-server
+    stdin_open: true
+    tty: true
+    environment:
+      - ELASTIC_HOST=${ELASTIC_HOST}
+      - ELASTIC_USERNAME=${ELASTIC_USERNAME}
+      - ELASTIC_PASSWORD=${ELASTIC_PASSWORD}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
